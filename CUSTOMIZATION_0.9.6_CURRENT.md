@@ -60,19 +60,9 @@
 ### 两个版本相同的系统栏设置
 - `theme_manager.dart` 里 `systemNavigationBarContrastEnforced: false`：系统导航栏透明、关闭对比度遮罩，底栏背景延伸到三键栏下方，与系统栏融为一体，无分界线。
 
-## 外部资源（恢复 0.8.99 的位置和操作）
-- 入口：代理页右上角菜单最下面的"外部资源"（有外部资源时才显示），打开独立页面。
-- 页面：`lib/views/proxies/providers.dart` 的 `ProvidersView`，分"代理"和"规则"两组；右上角按钮一次更新全部。
-- 单个更新：每一行右侧有"更多"按钮（`PopupAnchor` + `IconButton`），菜单里有编辑 / 预览 / 上传 / 同步（单独更新这一个）/ 订阅信息；长按或右键仍可打开同一菜单。
-- 入口接线：`lib/views/proxies/proxies.dart` 菜单里加 `PopupMenuItem`（`AppGlyphs.layers`），用 `providersProvider` 判断是否显示。
-- 仪表盘配置详情页里原有的外部资源列表保留不动。
-
 ## 应用图标（恢复 0.9.5 的图标）
 - 0.9.6 新图标（彩色玻璃渐变）已撤回，Android 启动图标换回 0.9.5 的蓝紫色三条加圆点。
 - 恢复的文件：`android/app/src/main/res/` 下 `mipmap-*` 的 `ic_launcher*.webp` 和 `ic_launcher*.xml`、`drawable/ic_launcher_foreground*.xml`、`values/ic_launcher_background.xml`；`assets/images/icon.png`、`icon.ico`；`assets_source/images/icon/` 下 `glyph.svg`、`status_1~3.svg`。
 - 删除的 0.9.6 专用资源：`drawable-xxxhdpi/ic_launcher_art.webp`、`drawable/ic_launcher_monochrome.xml`、`drawable/ic_launcher_plate.xml`（0.9.5 的图标不引用它们）。
 - 保留 `assets_source/images/icon/app.svg`，只因为 `tool/generate_app_icons.dart` 引用它；运行该工具会重新生成 0.9.6 图标，不要运行。
 - 0.8.99 的图标与 0.9.5 很接近（中间一条更深），如要换成 0.8.99 的，取标签 `v0.8.99` 里同名文件即可。
-
-## 后续变更
-- 以后所有修改只追加/更新本文件；0.9.4 基准和 0.9.5 最终记录保持不变。
