@@ -73,9 +73,8 @@ class ThemeManager extends ConsumerWidget {
             systemNavigationBarIconBrightness: iconBrightness,
             systemNavigationBarColor: Colors.transparent,
             systemNavigationBarDividerColor: Colors.transparent,
-            // Pages scroll under the navigation bar. Android scrims only a
-            // three-button bar for it; the gesture handle stays clear.
-            systemNavigationBarContrastEnforced: true,
+            // No scrim, so the bottom bar blends into the system navigation area.
+            systemNavigationBarContrastEnforced: false,
           ),
           sized: false,
           child: child,
